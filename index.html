@@ -68,6 +68,7 @@ body.kb .bar{padding-bottom:9px}
 
 /* 原版线下/预设样式 */
 :root{color-scheme:light;--bg:#fff;--p:#f3f4f5;--ink:#0f1419;--sub:#6b7480;--line:#eaecee;--ai:#eceef0;--me:#111;--me-ink:#fff;--fld:#fff;--av:#e3e5e8;--t2:#333;--err:#d93636;--shade:rgba(0,0,0,.35);
+--sans:-apple-system,"PingFang SC","Noto Sans SC","Hiragino Sans","Microsoft YaHei",sans-serif}
 [data-theme=dark]{color-scheme:dark;--bg:#000;--p:#303030;--ink:#f2f2f2;--sub:#71767b;--line:#2f3336;--ai:#303030;--me:#fff;--me-ink:#000;--fld:#000;--av:#2a2a2a;--t2:#ddd;--err:#ff7b7b;--shade:rgba(0,0,0,.6)}
 .ios-account{background:#fff;border-radius:22px;margin:8px 0 28px;padding:18px 14px}
 .ios-account .av{width:58px;height:58px;border-radius:50%;font-size:22px}
@@ -217,6 +218,14 @@ body.kb .of-in{padding-bottom:12px}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 .bar button:disabled{opacity:.4}
+/* 白底勾线 */
+html:root{--bg:#fff;--card:#fff;--page:#fff;--line:#d6d6db;--border:#d6d6db}
+html:root.dark{--bg:#000;--card:#000;--page:#000;--line:#2c2c2e;--border:#38383b}
+.card{border:1px solid var(--line)}
+.nav{gap:14px;padding-left:16px;padding-right:16px}
+.nav .back,.nav .act{flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px #0000000f;display:flex;align-items:center;justify-content:center;padding:0}
+.nav .back svg{width:26px;height:26px;stroke-width:2.6}
+.nav .act{font-size:20px;font-weight:700}
 </style>
 </head>
 <body>
@@ -261,7 +270,7 @@ function render(){
 }
 function page(title,{white=false,right='',onRight}={}){
   const el=document.createElement('div');el.className='screen'+(white?' white':'');
-  el.innerHTML=`<div class="nav"><button class="back">&lt;</button><h1>${esc(title)}</h1>${right?`<button class="act">${esc(right)}</button>`:''}</div><div class="body"></div>`;
+  el.innerHTML=`<div class="nav"><button class="back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><h1>${esc(title)}</h1>${right?`<button class="act">${esc(right)}</button>`:''}</div><div class="body"></div>`;
   el.querySelector('.back').onclick=back;
   if(right)el.querySelector('.act').onclick=onRight;
   app.prepend(el);return el.querySelector('.body');
@@ -269,7 +278,7 @@ function page(title,{white=false,right='',onRight}={}){
 function add(parent,html){const d=document.createElement('div');d.innerHTML=html;const e=d.firstElementChild;parent.appendChild(e);return e}
 const avatar=(o,cls='av')=>o.avatar?`<img class="${cls}" src="${esc(o.avatar)}" alt="">`:`<div class="${cls}">${esc((o.name||'?').slice(0,1))}</div>`;
 function row(card,{icon,lead='',title,sub='',value='',onClick}){
-  const r=add(card,`<div class="row">${icon?`<div class="tile">${svg(icon)}</div>`:lead}<div class="main"><div class="grow"><div class="one">${esc(title)}</div>${sub?`<div class="sub one">${esc(sub)}</div>`:''}</div><span class="sub">${esc(value)}</span><span class="chev">&gt;</span></div></div>`);
+  const r=add(card,`<div class="row">${icon?`<div class="tile">${svg(icon)}</div>`:lead}<div class="main"><div class="grow"><div class="one">${esc(title)}</div>${sub?`<div class="sub one">${esc(sub)}</div>`:''}</div><span class="sub">${esc(value)}</span></div></div>`);
   r.onclick=onClick;return r;
 }
 function field(b,label,obj,key,{type='text',options,ph=''}={}){
