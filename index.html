@@ -399,6 +399,91 @@ html:root.dark{--bg:#000;--card:#000;--page:#000;--line:#2c2c2e;--border:#38383b
 #fsed .fsed-ta.mono{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
 .fs-open{display:block;margin:6px 0 0 auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;background:transparent;color:inherit;font-size:12px;padding:3px 12px}
 #fsed{z-index:10200!important}
+
+/* ===== 聊天 APP ===== */
+#v-chat{--cl:#efeff1;--ct:#e6e6eb;--cg:#a3a3a8;--cav:#bdbdc0;--fh:#eeeeef;--fh2:#f4f4f5;--fcard:#f3f3f4;--dk:#fff;--dki:#6e7178;--dka:#e8e8ea;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+:root.dark #v-chat{--cl:#232325;--ct:#2c2c2e;--cg:#85858b;--cav:#3a3a3d;--fh:#1c1c1e;--fh2:#151517;--fcard:#1c1c1e;--dk:#1c1c1e;--dki:#9a9aa0;--dka:#38383b}
+#v-chat button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+#v-chat .ca-top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 22px) 31px 0 40px;min-height:calc(env(safe-area-inset-top) + 66px)}
+#v-chat .ca-title{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:26px;font-weight:300;letter-spacing:-.04em;white-space:nowrap;line-height:1.1}
+.ca-tr{display:flex;align-items:center;gap:26px}
+#v-chat .ca-ic{position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.ca-ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ca-ic.dot:after{content:"";position:absolute;right:1px;top:0;width:8px;height:8px;border-radius:50%;background:#ff3b30;border:2px solid var(--bg);box-sizing:content-box}
+#v-chat .ca-done{font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.ca-main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+.ca-prof{display:flex;align-items:flex-start;justify-content:space-between;padding:30px 36px 0 40px}
+.ca-pl{flex:1;min-width:0;padding-right:16px}
+.ca-name{font-size:24px;font-weight:700;letter-spacing:.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-handle{font-size:12px;font-weight:800;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.ca-sign{font-size:12px;font-weight:400;color:var(--cg);margin-top:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#v-chat .ca-me{flex:none;width:72px;height:72px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 3px var(--ct);overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--cav);color:#fff;font-size:26px;font-weight:700;margin:3px 3px 0 0}
+.ca-me img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-fol{display:flex;align-items:center;padding:16px 36px 14px 40px}
+.ca-fa{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--cav);color:#fff;font-size:11px;font-weight:700;box-sizing:content-box;position:relative}
+.ca-fa:first-child{margin-left:0}
+.ca-fa img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-fn{margin-left:11px;font-size:12px;font-weight:500;color:var(--cg)}
+.ca-tabs{position:sticky;top:0;z-index:3;background:var(--bg);padding:0 36px 0 40px}
+.ca-tb{display:grid;grid-template-columns:repeat(3,1fr)}
+#v-chat .ca-tb button{padding:12px 0;font-size:14px;font-weight:700;color:var(--cg);letter-spacing:.2px;text-align:center}
+#v-chat .ca-tb button.on{color:var(--ink)}
+.ca-track{height:3px;background:var(--ct);position:relative;overflow:hidden}
+.ca-track i{position:absolute;left:0;top:0;bottom:0;width:33.3334%;background:var(--ink);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
+.ca-list{padding:0 36px 0 40px}
+.ca-row{position:relative;display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--cl);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ca-row:active{opacity:.6}
+.ca-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--cav);color:#fff;font-size:17px;font-weight:700}
+.ca-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ca-rm{flex:1;min-width:0}
+.ca-rn{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;line-height:1.3}
+.ca-rn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-rn svg{flex:none;width:11px;height:11px;fill:var(--cg);stroke:none}
+.ca-rp{font-size:10px;color:var(--ink);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.ca-rt{flex:none;align-self:flex-start;margin:6px 14px 0 0;font-size:8.5px;color:var(--ink);white-space:nowrap}
+.ca-ra{flex:none;display:flex;gap:6px}
+#v-chat .ca-ra button{font-size:11px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--ct);background:var(--bg);white-space:nowrap}
+#v-chat .ca-ra button.red{color:#e5484d;border-color:#f3c9cb}
+.ca-gh{display:flex;align-items:center;gap:8px;padding:20px 0 8px;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--cg);border-bottom:1px solid var(--cl)}
+.ca-gh small{font-size:10px;font-weight:500}
+.ca-gh i{margin-left:auto;font-style:normal;font-size:16px;font-weight:400}
+.ca-empty{text-align:center;color:var(--cg);font-size:13px;line-height:1.9;padding:60px 36px}
+.ca-hint{text-align:center;color:var(--cg);font-size:11px;line-height:1.8;padding:18px 36px 0}
+/* 底部悬浮 tab */
+#v-chat .ca-dock{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom)*.5 + 14px);height:68px;display:flex;align-items:center;padding:0 5px;border-radius:34px;background:var(--dk);box-shadow:0 8px 30px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.02);z-index:6}
+#v-chat .ca-dock button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:29px;font-size:12px;color:var(--dki);transition:background .2s}
+#v-chat .ca-dock button.on{background:var(--dka);color:var(--ink);font-weight:500}
+.ca-dock svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ca-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:50vh;color:var(--cg);font-size:13px}
+.ca-soon b{font-size:24px;font-weight:300;color:var(--ink);letter-spacing:-.5px}
+/* 收藏页 */
+.ca-fh{flex:none;background:var(--fh);padding-top:env(safe-area-inset-top)}
+.ca-fh1{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px 0 16px}
+.ca-fh1 b{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:600;pointer-events:none}
+.ca-fh1 .ca-tr{gap:22px}
+.ca-fs{padding:0 16px 10px}
+.ca-fs input{width:100%;font:inherit;font-size:15px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 12px;outline:none;-webkit-appearance:none}
+#v-chat .ca-fyb{display:flex;align-items:center;gap:4px;width:100%;padding:12px 16px;background:var(--fh2);color:var(--cg);font-size:15px;border-top:1px solid var(--cl)}
+.ca-fyb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ca-fl{padding:6px 16px 0}
+.ca-fy{font-size:25px;font-weight:700;padding:26px 0 8px}
+.ca-fe{display:flex;gap:12px;padding:12px 0 14px;min-height:60px}
+.ca-fd{flex:none;width:66px;display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.ca-fd b{font-size:25px;font-weight:700;line-height:1.1}
+.ca-fd small{font-size:13px;font-weight:600}
+.ca-fc{flex:1;min-width:0}
+.ca-fb{background:var(--fcard);padding:9px 11px;font-size:15px;line-height:1.5;word-break:break-word;white-space:pre-wrap;display:flex;flex-direction:column;gap:6px;border-radius:2px}
+.ca-fb img{max-width:100%;max-height:200px;border-radius:2px;display:block;object-fit:cover}
+.ca-fm{font-size:12px;color:var(--cg);margin-top:5px}
+#v-chat.sh-round .ca-av,#v-chat.sh-round .ca-fa{border-radius:12px}
+#v-chat.sh-square .ca-av,#v-chat.sh-square .ca-fa{border-radius:4px}
+#v-chat.no-pv .ca-rp{display:none}
+#v-chat.no-tm .ca-rt{display:none}
+#v-chat.no-ln .ca-row,#v-chat.no-ln .ca-gh{border-color:transparent}
+.ca-nt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #efeff1}
+.ca-nt .ca-av{width:40px;height:40px;font-size:16px}
+.ca-nt div{flex:1;min-width:0;font-size:15px}
+.ca-nt small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -445,7 +530,8 @@ const DEF={
  roleplay:'请始终扮演下面的角色与用户聊天。',
  memory:{mode:'traditional',count:30},
  sys:{alive:false,notify:false},
- ball:{on:true,img:''}
+ ball:{on:true,img:''},
+  chatUI:{shape:'circle',preview:true,time:true,line:true,css:''}, notices:[], favs:[]
 };
 let S=structuredClone(DEF), idb=null;
 function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('mio-phone',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -512,12 +598,238 @@ function home(){
 }
 
 /* ===== 聊天 ===== */
-function chatList(){
-  const b=page('聊天');
-  if(!S.contacts.length)return hint(b,'还没有联系人，请先去「联系人」添加。');
-  const card=add(b,'<div class="card"></div>');
-  S.contacts.forEach(c=>{const last=(S.chats[c.id]||[]).at(-1);row(card,{lead:avatar(c),title:c.name,sub:last?(last.image?'[图片]':last.text):c.greet,onClick:()=>go(chat,c.id)})});
+/* ===== 聊天 APP：列表页 ===== */
+const CA={tab:'list',sub:'all',manage:false,fold:{},fq:'',fsearch:false,year:null};
+const CAI={
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5.500 2 7.500 2 7.500H4S6 14.500 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 12h11M14 17h6"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3.500 3.500V14h-4.500v6h-2v-6H6V12.500L9.500 9z"/></svg>',
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>',
+  more:'<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c.6-4 3.400-6 7-6s6.400 2 7 6"/></svg>',
+  fav:'<svg viewBox="0 0 24 24"><path d="M4.500 4.500h15v11H9.500l-5 4z"/></svg>',
+  moment:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.800 8.200l-2.100 5.500-5.500 2.100 2.100-5.500z"/></svg>',
+  me:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="10.200" r="2.600"/><path d="M7.400 18c.7-2.300 2.400-3.400 4.600-3.400s3.900 1.100 4.600 3.400"/></svg>'
+};
+const CA_TABS=[['list','列表'],['fav','收藏'],['moment','朋友圈'],['me','我的']];
+const caUser=()=>S.userProfiles.find(x=>x.id===S.activeUserProfile)||S.userProfiles[0]||{name:S.me.name,handle:'',sign:'',avatar:S.me.avatar};
+const caVis=()=>S.contacts.filter(c=>!c.boundUser||c.boundUser===S.activeUserProfile);
+const caAv=(o,cls)=>`<span class="${cls}">${o.avatar?`<img src="${esc(o.avatar)}" alt="">`:esc((o.name||'?').slice(0,1))}</span>`;
+function caTime(t){
+  if(!t)return'';
+  const d=new Date(t),n=new Date(),p=x=>String(x).padStart(2,'0'),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
+  const diff=Math.round((day(n)-day(d))/864e5);
+  if(diff<=0)return p(d.getHours())+':'+p(d.getMinutes());
+  if(diff===1)return'昨天';
+  if(diff<7)return'周'+'日一二三四五六'[d.getDay()];
+  return d.getFullYear()===n.getFullYear()?(d.getMonth()+1)+'/'+d.getDate():d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
 }
+function caSorted(list){
+  const lt=c=>((S.chats[c.id]||[]).at(-1)||{}).t||0;
+  return list.map((c,i)=>[c,i]).sort((a,b)=>(b[0].pin||0)-(a[0].pin||0)||lt(b[0])-lt(a[0])||a[1]-b[1]).map(x=>x[0]);
+}
+function caRow(c,black){
+  const ms=S.chats[c.id]||[],last=[...ms].reverse().find(m=>!m.narr);
+  const pv=last?(last.recalled?'撤回了一条消息':(last.voice?'[语音] ':'')+(last.image&&!last.text?'[图片]':last.text||'')):(c.greet||'');
+  const sub=black?(c.blockKind==='del'?'已删除':'已拉黑'):pv;
+  let right='';
+  if(black)right='<div class="ca-ra"><button data-a="restore">加回</button><button data-a="kill" class="red">删除</button></div>';
+  else if(CA.manage)right=`<div class="ca-ra"><button data-a="pin">${c.pin?'取消置顶':'置顶'}</button><button data-a="del" class="red">删除</button></div>`;
+  else if(last&&last.t)right=`<span class="ca-rt">${caTime(last.t)}</span>`;
+  return `<div class="ca-row" data-id="${esc(c.id)}">${caAv(c,'ca-av')}<div class="ca-rm"><div class="ca-rn"><span>${esc(c.name||'未命名')}</span>${c.pin&&!black?CAI.pin:''}</div><div class="ca-rp">${esc(sub)}</div></div>${right}</div>`;
+}
+function caBody(live,dead){
+  if(CA.sub==='black')return dead.length?`<div class="ca-list">${caSorted(dead).map(c=>caRow(c,true)).join('')}</div><div class="ca-hint">拉黑或删除的角色会放在这里，点「加回」恢复，聊天记录都还在。</div>`:'<div class="ca-empty">黑名单是空的</div>';
+  if(!live.length)return'<div class="ca-empty">还没有角色<br>去「联系人」里添加一个吧</div>';
+  if(CA.sub==='all')return `<div class="ca-list">${caSorted(live).map(c=>caRow(c)).join('')}</div>`;
+  const gs=(S.ctcGroups||[]).filter(g=>live.some(c=>c.group===g)),loose=live.filter(c=>!c.group||!gs.includes(c.group));
+  const sec=(label,items)=>{const off=CA.fold[label];return `<div class="ca-list"><div class="ca-gh" data-g="${esc(label)}"><span>${esc(label)}</span><small>${items.length}</small><i>${off?'+':'−'}</i></div>${off?'':caSorted(items).map(c=>caRow(c)).join('')}</div>`};
+  let h=gs.map(g=>sec(g,live.filter(c=>c.group===g))).join('');
+  if(loose.length)h+=sec(gs.length?'未分组':'全部',loose);
+  if(!gs.length)h+='<div class="ca-hint">还没有分组<br>长按角色 → 移到分组，就能在这里分类展示</div>';
+  return h;
+}
+const CA_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const caP2=n=>String(n).padStart(2,'0');
+function caFavName(f){if(f.role==='user')return caUser().name||f.name||'我';const c=S.contacts.find(x=>x.id===f.cid);return c?c.name:(f.name||'')}
+function caFavs(){
+  const q=(CA.fq||'').trim().toLowerCase();
+  return (S.favs||[]).filter(f=>f.uid===S.activeUserProfile&&(!CA.year||new Date(f.t).getFullYear()===CA.year)&&(!q||(f.text||'').toLowerCase().includes(q)||caFavName(f).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t);
+}
+function caFavBody(){
+  const l=caFavs();
+  if(!l.length)return `<div class="ca-empty">${CA.fq||CA.year?'没有找到相关收藏':'还没有收藏<br>在聊天里点一条消息 → 收藏'}</div>`;
+  let y0=null,prev='',h='<div class="ca-fl">';
+  l.forEach((f,i)=>{
+    const d=new Date(f.t),y=d.getFullYear();
+    if(i>0&&y!==y0)h+=`<div class="ca-fy">${y}</div>`;
+    y0=y;
+    const key=y+'-'+d.getMonth()+'-'+d.getDate(),show=key!==prev;prev=key;
+    h+=`<div class="ca-fe" data-fid="${esc(f.id)}"><div class="ca-fd">${show?`<b>${caP2(d.getDate())}</b><small>${CA_MON[d.getMonth()]}</small>`:''}</div><div class="ca-fc"><div class="ca-fb">${f.image?`<img src="${esc(f.image)}" alt="">`:''}${f.text?`<span>${esc(f.text)}</span>`:''}</div><div class="ca-fm">${esc(caFavName(f))} · ${d.getMonth()+1}/${d.getDate()} ${caP2(d.getHours())}:${caP2(d.getMinutes())}</div></div></div>`;
+  });
+  return h+'</div>';
+}
+function caHtml(){
+  const u=caUser(),all=caVis(),live=all.filter(c=>!c.blocked),dead=all.filter(c=>c.blocked);
+  const dot=(S.notices||[]).some(n=>!n.read),list=CA.tab==='list';
+  let h='';
+  if(CA.tab==='fav'){
+    const yrs=[...new Set((S.favs||[]).filter(f=>f.uid===S.activeUserProfile).map(f=>new Date(f.t).getFullYear()))].sort((a,b)=>b-a);
+    h+=`<div class="ca-fh"><div class="ca-fh1"><button class="ca-ic" data-a="tolist" type="button" aria-label="返回">${CAI.back}</button><b>收藏</b><div class="ca-tr"><button class="ca-ic" data-a="fsearch" type="button" aria-label="搜索">${CAI.search}</button><button class="ca-ic" data-a="fmore" type="button" aria-label="更多">${CAI.more}</button></div></div>${CA.fsearch?`<div class="ca-fs"><input id="ca-fq" type="search" placeholder="搜索收藏" value="${esc(CA.fq)}" autocomplete="off"></div>`:''}<button class="ca-fyb" data-a="fyear" type="button">${CA.year||'全部'}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="ca-main">${caFavBody()}</div>`;
+  }else{
+    h+=`<div class="ca-top"><button class="ca-title" data-a="home" type="button">Time is Nothing</button><div class="ca-tr"><button class="ca-ic${dot?' dot':''}" data-a="bell" type="button" aria-label="动态提醒">${CAI.bell}</button>${list?(CA.manage?'<button class="ca-done" data-a="manage" type="button">完成</button>':`<button class="ca-ic" data-a="menu" type="button" aria-label="列表设置">${CAI.menu}</button>`):''}</div></div><div class="ca-main">`;
+    if(list){
+      const i=['all','group','black'].indexOf(CA.sub);
+      h+=`<div class="ca-prof"><div class="ca-pl"><div class="ca-name">${esc(u.name||'未命名')}</div><div class="ca-handle">${u.handle?'@'+esc(u.handle):'&nbsp;'}</div><div class="ca-sign">${esc(u.sign||'')}</div></div><button class="ca-me" data-a="me" type="button" aria-label="切换用户">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc((u.name||'?').slice(0,1))}</button></div>`;
+      h+=`<div class="ca-fol">${live.slice(0,3).map(c=>caAv(c,'ca-fa')).join('')}<span class="ca-fn">${live.length} followers</span></div>`;
+      h+=`<div class="ca-tabs"><div class="ca-tb">${[['all','All'],['group','GROUP'],['black','BLACKLIST']].map(([k,t])=>`<button type="button" data-sub="${k}"${CA.sub===k?' class="on"':''}>${t}</button>`).join('')}</div><div class="ca-track"><i style="transform:translateX(${i*100}%)"></i></div></div>`;
+      h+=caBody(live,dead);
+    }else{
+      h+=`<div class="ca-soon"><b>${CA_TABS.find(x=>x[0]===CA.tab)[1]}</b><span>这一页还没做</span></div>`;
+    }
+    h+='</div>';
+  }
+  h+=`<nav class="ca-dock">${CA_TABS.map(([k,t])=>`<button type="button" data-tab="${k}"${CA.tab===k?' class="on"':''}>${CAI[k]}<span>${t}</span></button>`).join('')}</nav>`;
+  return h;
+}
+function caPaint(){
+  const el=$('#v-chat');if(!el)return;
+  const U=S.chatUI,m=el.querySelector('.ca-main'),y=m?m.scrollTop:0;
+  el.className='screen white'+(U.shape==='round'?' sh-round':U.shape==='square'?' sh-square':'')+(U.preview===false?' no-pv':'')+(U.time===false?' no-tm':'')+(U.line===false?' no-ln':'');
+  el.innerHTML=caHtml();
+  const m2=el.querySelector('.ca-main');if(m2)m2.scrollTop=y;
+}
+function caApplyCss(){
+  let s=document.getElementById('ca-css');const t=(S.chatUI&&S.chatUI.css)||'';
+  if(!t.trim()){if(s)s.remove();return}
+  if(!s){s=document.createElement('style');s.id='ca-css';document.head.appendChild(s)}
+  s.textContent=t;
+}
+const caFind=el=>{const r=el&&el.closest('.ca-row');return r?S.contacts.find(x=>x.id===r.dataset.id):null};
+function caBlock(c,kind){c.blocked=true;c.blockKind=kind;c.pin=0;save();caPaint();toast(kind==='del'?'已删除，可在 BLACKLIST 里加回':'已拉黑，可在 BLACKLIST 里加回')}
+function caRestore(c){delete c.blocked;delete c.blockKind;save();caPaint();toast('已加回列表')}
+function caKill(c){
+  if(!confirm('彻底删除「'+(c.name||'未命名')+'」及其聊天记录？无法恢复'))return;
+  S.contacts=S.contacts.filter(x=>x!==c);delete S.chats[c.id];delete S.summaries[c.id];
+  Object.values(S.chatsByUser||{}).forEach(x=>{if(!x)return;if(x.chats)delete x.chats[c.id];if(x.summaries)delete x.summaries[c.id]});
+  (S.npcs||[]).forEach(n=>{if(n.bind===c.id)n.bind=''});
+  save();caPaint();toast('已彻底删除');
+}
+function caPin(c){c.pin=c.pin?0:Date.now();save();caPaint()}
+function caGroupSheet(c){
+  const set=g=>{c.group=g||'';if(g&&!S.ctcGroups.includes(g))S.ctcGroups.push(g);save();caPaint()};
+  MIO.iosSheet({title:'移到分组',items:[
+    ...(c.group?[{label:'移出分组',run:()=>set('')}]:[]),
+    ...(S.ctcGroups||[]).filter(g=>g!==c.group).map(g=>({label:g,run:()=>set(g)})),
+    {label:'新建分组…',run:()=>MIO.sgPrompt('新建分组','','分组名称').then(v=>{v=(v||'').trim();if(v)set(v)})}
+  ]});
+}
+function caRowSheet(c){
+  MIO.iosSheet({title:c.name||'未命名',items:c.blocked?[
+    {label:'加回列表',run:()=>caRestore(c)},
+    {label:'彻底删除',red:1,run:()=>caKill(c)}
+  ]:[
+    {label:c.pin?'取消置顶':'置顶',run:()=>caPin(c)},
+    {label:'移到分组…',run:()=>caGroupSheet(c)},
+    {label:'拉黑',run:()=>caBlock(c,'block')},
+    {label:'删除',red:1,run:()=>caBlock(c,'del')}
+  ]});
+}
+function caPickUser(){
+  if(S.userProfiles.length<2)return toast('现在只有一个用户，可以在「联系人」里新增');
+  MIO.iosSheet({title:'切换用户',items:S.userProfiles.map(u=>({label:u.name||'未命名',av:u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc((u.name||'?')[0]),on:u.id===S.activeUserProfile,run:()=>{if(u.id===S.activeUserProfile)return;MIO.switchTo(u.id);CA.manage=false;CA.sub='all';render();toast('已切换到 '+(u.name||'未命名'))}}))});
+}
+function caMenu(){
+  MIO.iosSheet({items:[
+    {label:'整理列表（置顶 / 删除）',run:()=>{CA.manage=true;if(CA.sub==='black')CA.sub='all';caPaint()}},
+    {label:'列表美化',run:caStyle}
+  ]});
+}
+function caBell(){
+  document.querySelector('.ctc-mask')?.remove();
+  const ns=(S.notices||[]).slice().sort((a,b)=>(b.t||0)-(a.t||0)),m=document.createElement('div');m.className='ctc-mask';
+  m.innerHTML=`<div class="ctc-sheet"><div class="ctc-sh-h"><button type="button" class="e-clr" style="${ns.length?'':'visibility:hidden'}">清空</button><h3>动态提醒</h3><button type="button" class="e-ok" style="color:var(--ink);font-weight:700">关闭</button></div>${ns.length?ns.map(n=>`<div class="ca-nt">${caAv(n,'ca-av')}<div><b>${esc(n.name||'')}</b> 更新了动态<small>${esc(caTime(n.t))}</small></div></div>`).join(''):'<div class="ca-empty" style="padding:44px 0">还没有人更新动态</div>'}</div>`;
+  document.body.appendChild(m);
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelector('.e-ok').onclick=()=>m.remove();
+  m.querySelector('.e-clr').onclick=()=>{S.notices=[];save();m.remove();caPaint()};
+  if(ns.some(n=>!n.read)){ns.forEach(n=>n.read=true);save();caPaint()}
+}
+function caStyle(){
+  document.querySelector('.ctc-mask')?.remove();
+  const U=S.chatUI,m=document.createElement('div');m.className='ctc-mask';
+  const sw=(k,t)=>`<div class="of-r"><span>${t}</span><span class="of-sw"><input type="checkbox" data-k="${k}"${U[k]!==false?' checked':''}><i></i></span></div>`;
+  m.innerHTML=`<div class="ctc-sheet"><div class="ctc-sh-h"><span style="width:44px"></span><h3>列表美化</h3><button type="button" class="e-ok" style="color:var(--ink);font-weight:700">完成</button></div>
+<div class="of-gh">头像形状</div><div class="of-g" style="padding:10px"><div class="of-m3">${[['circle','圆形'],['round','圆角'],['square','方形']].map(([v,t])=>`<button type="button" data-shape="${v}" class="${(U.shape||'circle')===v?'on':''}">${t}</button>`).join('')}</div></div>
+<div class="of-gh">显示内容</div><div class="of-g">${sw('preview','最后一句话')}${sw('time','上次聊天时间')}${sw('line','分隔线')}</div>
+<div class="of-gh">自定义 CSS</div><div class="of-g" style="padding:10px"><textarea class="of-css" placeholder=".ca-name{color:#333}" spellcheck="false" autocapitalize="off">${esc(U.css||'')}</textarea></div>
+<div class="of-hint">可用类名：.ca-title .ca-name .ca-handle .ca-sign .ca-me .ca-fa .ca-tabs .ca-row .ca-av .ca-rn .ca-rp .ca-rt .ca-bar</div></div>`;
+  document.body.appendChild(m);
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelector('.e-ok').onclick=()=>m.remove();
+  m.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{U.shape=b.dataset.shape;m.querySelectorAll('[data-shape]').forEach(x=>x.classList.toggle('on',x===b));save();caPaint()});
+  m.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{U[i.dataset.k]=i.checked;save();caPaint()});
+  let tm;m.querySelector('textarea').oninput=e=>{U.css=e.target.value;caApplyCss();clearTimeout(tm);tm=setTimeout(save,400)};
+}
+function caBind(el){
+  let tm,sx,sy,row0;
+  el.addEventListener('pointerdown',e=>{
+    const r=e.target.closest('.ca-row');if(!r||e.target.closest('button'))return;
+    row0=r;sx=e.clientX;sy=e.clientY;clearTimeout(tm);
+    tm=setTimeout(()=>{const c=caFind(r);if(!c)return;r._lp=1;navigator.vibrate?.(10);caRowSheet(c)},520);
+  });
+  const stop=()=>clearTimeout(tm);
+  el.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)stop()});
+  el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
+  el.addEventListener('input',e=>{if(e.target.id!=='ca-fq')return;CA.fq=e.target.value;const m=el.querySelector('.ca-main');if(m)m.innerHTML=caFavBody()});
+  el.addEventListener('contextmenu',e=>{if(e.target.closest('.ca-row'))e.preventDefault()});
+  el.addEventListener('click',e=>{
+    const t=e.target,r=t.closest('.ca-row');
+    if(r&&r._lp){r._lp=0;return}
+    const fe=t.closest('[data-fid]');
+    if(fe){const f=(S.favs||[]).find(x=>x.id===fe.dataset.fid);if(f)caFavSheet(f);return}
+    const sub=t.closest('[data-sub]');if(sub){CA.sub=sub.dataset.sub;return caPaint()}
+    const tab=t.closest('[data-tab]');if(tab){CA.tab=tab.dataset.tab;CA.manage=false;return caPaint()}
+    const gh=t.closest('[data-g]');if(gh){const g=gh.dataset.g;CA.fold[g]=!CA.fold[g];return caPaint()}
+    const b=t.closest('[data-a]'),a=b&&b.dataset.a,c=caFind(t);
+    if(a==='home'){stack=[[home,[]]];return render()}
+    if(a==='bell')return caBell();
+    if(a==='menu')return caMenu();
+    if(a==='manage'){CA.manage=false;return caPaint()}
+    if(a==='tolist'){CA.tab='list';return caPaint()}
+    if(a==='fsearch'){CA.fsearch=!CA.fsearch;if(!CA.fsearch)CA.fq='';caPaint();const i=$('#ca-fq');if(i)i.focus();return}
+    if(a==='fyear'){const ys=[...new Set((S.favs||[]).filter(f=>f.uid===S.activeUserProfile).map(f=>new Date(f.t).getFullYear()))].sort((x,y)=>y-x);return MIO.iosSheet({title:'按年份查看',items:[{label:'全部',run:()=>{CA.year=null;caPaint()}},...ys.map(y=>({label:String(y),run:()=>{CA.year=y;caPaint()}}))]})}
+    if(a==='fmore')return MIO.iosSheet({items:[{label:'清空收藏',red:1,run:()=>{if(!confirm('清空当前用户的全部收藏？'))return;S.favs=(S.favs||[]).filter(f=>f.uid!==S.activeUserProfile);save();caPaint()}}]});
+    if(a==='me')return caPickUser();
+    if(c&&a==='pin')return caPin(c);
+    if(c&&a==='del')return caBlock(c,'del');
+    if(c&&a==='restore')return caRestore(c);
+    if(c&&a==='kill')return caKill(c);
+    if(c&&!CA.manage&&!c.blocked)go(chat,c.id);
+  });
+}
+function caFavSheet(f){
+  const c=S.contacts.find(x=>x.id===f.cid);
+  MIO.iosSheet({items:[
+    ...(f.text?[{label:'复制',run:()=>navigator.clipboard?.writeText(f.text)}]:[]),
+    ...(c?[{label:'跳转到聊天',run:()=>go(chat,c.id)}]:[]),
+    {label:'取消收藏',red:1,run:()=>{S.favs=S.favs.filter(x=>x!==f);save();caPaint()}}
+  ]});
+}
+const favHas=(cid,mid)=>(S.favs||[]).some(f=>f.cid===cid&&f.mid===mid&&f.uid===S.activeUserProfile);
+function favToggle(c,m){
+  const i=(S.favs||[]).findIndex(f=>f.cid===c.id&&f.mid===m.id&&f.uid===S.activeUserProfile);
+  if(i>=0){S.favs.splice(i,1);save();return toast('已取消收藏')}
+  (S.favs=S.favs||[]).push({id:uid(),cid:c.id,mid:m.id,uid:S.activeUserProfile,role:m.role,name:m.role==='user'?(S.me.name||'我'):c.name,text:m.text||'',image:m.image||'',t:m.t||Date.now(),at:Date.now()});
+  save();toast('已收藏');
+}
+function chatList(){
+  caApplyCss();
+  const el=document.createElement('section');el.id='v-chat';app.prepend(el);
+  caBind(el);caPaint();
+}
+
 const busy=new Set();
 function chat(id){
   const c=S.contacts.find(x=>x.id===id);
@@ -536,6 +848,7 @@ function chat(id){
     el.querySelector('.bubble').onclick=()=>{
       const items=[];
       if(m.text)items.push(['转语音',()=>speak(m.text,c)],['复制',()=>navigator.clipboard?.writeText(m.text)]);
+      items.push([favHas(c.id,m.id)?'取消收藏':'收藏',()=>favToggle(c,m)]);
       if(S.inner&&m.inner)items.push(['查看心声',()=>{if(!el.querySelector('.inner'))add(el.querySelector('.bubble'),`<div class="inner">${esc(m.inner)}</div>`)}]);
       items.push(['删除',()=>{msgs.splice(msgs.indexOf(m),1);save();render()}]);
       sheet(items);
@@ -1549,6 +1862,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#wb-more,#wb-action-
 return{online,onlinePrompt,
   contacts(){bindContacts();rPersonas()},worlds(){bindWorlds();rWorlds()},
   editContact(c){ctcEdit('p',c)},builtin(){ensureBuiltinWb()},
+   iosSheet,sgPrompt,switchTo(id){const o=S.userProfiles.find(x=>x.id===id);if(!o)return;switchUser(id);S.me={name:o.name||'',handle:o.handle||'',bio:o.bio||'',avatar:o.avatar||''};saveNow()},
   offline(){ofRender()},preset(){prRender()}};
 })();
 
