@@ -457,6 +457,82 @@ html:root.dark{--bg:#000;--card:#000;--page:#000;--line:#2c2c2e;--border:#38383b
 #v-chat .ca-dock button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:29px;font-size:12px;color:var(--dki);transition:background .2s}
 #v-chat .ca-dock button.on{background:var(--dka);color:var(--ink);font-weight:500}
 .ca-dock svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ===== 朋友圈（微信样式，日夜间） ===== */
+#v-chat{--sat:env(safe-area-inset-top,0px);--mb:#fff;--mx:#1a1a1a;--mc:#191919;--mt:#111;--mn:#576b95;--ms:#b2b2b2;--mbox:#f7f7f7;--mbt:#f7f7f7;--mln:#e5e5e5;--mls:#e5e5e5;--mnav:rgba(237,237,237,.94);--mpop:#4c4c4c}
+:root.dark #v-chat{--mb:#191919;--mx:#d1d1d1;--mc:#a6a6a6;--mt:#e6e6e6;--mn:#7d90a9;--ms:#5e5e5e;--mbox:#202020;--mbt:#242424;--mln:#303030;--mls:#363636;--mnav:rgba(19,19,19,.94);--mpop:#3b3b3b}
+#v-chat.on-mm{background:var(--mb)}
+#v-chat.on-mm .ca-main{background:var(--mb)}
+.mm-bar{position:absolute;left:0;right:0;top:0;z-index:5;height:calc(var(--sat) + 44px);padding:var(--sat) 5px 0 0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;color:#fff;background:transparent;transition:background .2s,color .2s,box-shadow .2s}
+.mm-bar b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:44px;line-height:44px;font-size:17px;font-weight:600;color:var(--mt);opacity:0;transition:opacity .2s;white-space:nowrap}
+#v-chat .mm-bar button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:inherit}
+#v-chat .mm-bar .mm-bk{width:42px}
+.mm-bar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mm-cam svg{width:26px;height:26px;stroke-width:1.7}
+.mm-cam .f{display:block;fill:currentColor;stroke:none}.mm-cam .o{display:none}
+.mm-solid .mm-bar{background:var(--mnav);color:var(--mt);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 .5px 0 var(--mln)}
+.mm-solid .mm-bar b{opacity:1}
+.mm-solid .mm-cam .f{display:none}.mm-solid .mm-cam .o{display:block}
+.mm-cover{position:relative;flex:none;height:calc(var(--sat) + 306px);background:linear-gradient(160deg,#6d7b88 0%,#3b4650 55%,#232a31 100%) center/cover no-repeat}
+.mm-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 96px,rgba(0,0,0,0) calc(100% - 96px),rgba(0,0,0,.42) 100%);pointer-events:none}
+.mm-un{position:absolute;right:96px;bottom:12px;max-width:calc(100% - 130px);font-size:18px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-ua{position:absolute;right:16px;bottom:-22px;width:67px;height:67px;border-radius:5px;overflow:hidden;background:var(--cav);color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mm-ua img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-gap{min-height:62px;box-sizing:border-box;padding:30px 16px 0 40%;text-align:right}
+.mm-sg{font-size:12px;line-height:1.5;color:var(--ms);padding-bottom:10px;word-break:break-word}
+.mm-p{display:flex;gap:10px;padding:15px 22px 16px 21px;border-bottom:.5px solid var(--mln)}
+.mm-av{flex:none;width:42px;height:42px;border-radius:4px;overflow:hidden;background:var(--cav);color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mm-av img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-c{flex:1;min-width:0}
+.mm-n{font-size:15px;line-height:22px;font-weight:500;color:var(--mn);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mm-t{margin-top:3px;font-size:15px;line-height:22px;color:var(--mx);white-space:pre-wrap;word-break:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mm-im{display:grid;gap:5px;margin-top:10px}
+.mm-n+.mm-im{margin-top:8px}
+.mm-im.n1{display:block}
+.mm-im.n1 img{display:block;max-width:170px;max-height:225px;border-radius:2px;background:var(--mbox)}
+.mm-im.n2,.mm-im.n4{grid-template-columns:repeat(2,79px)}
+.mm-im.n3{grid-template-columns:repeat(3,79px)}
+.mm-im:not(.n1) img{display:block;width:79px;height:79px;object-fit:cover;border-radius:2px;background:var(--mbox)}
+.mm-f{position:relative;display:flex;align-items:center;margin-top:7px;height:19px}
+.mm-ago{font-size:13px;line-height:19px;color:var(--ms);white-space:nowrap}
+#v-chat .mm-del{margin-left:10px;font-size:13px;line-height:19px;color:var(--mn)}
+#v-chat .mm-dots{margin-left:auto;flex:none;width:31px;height:19px;border-radius:4px;background:var(--mbt);display:flex;align-items:center;justify-content:center;gap:5.5px}
+.mm-dots i{width:3.3px;height:3.3px;border-radius:50%;background:var(--mn)}
+.mm-pop{position:absolute;right:37px;top:50%;height:34px;margin-top:-17px;width:0;opacity:0;overflow:hidden;display:flex;align-items:center;background:var(--mpop);border-radius:5px;transition:width .2s ease,opacity .15s;pointer-events:none;z-index:2}
+.mm-f.open .mm-pop{width:156px;opacity:1;pointer-events:auto}
+.mm-pop i{flex:none;width:.5px;height:18px;background:rgba(255,255,255,.2)}
+#v-chat .mm-pop button{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font-size:13px;white-space:nowrap}
+.mm-pop svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mm-box{margin:15px 0 0 -3px;background:var(--mbox);border-radius:6px;overflow:hidden}
+.mm-lk{display:flex;align-items:flex-start;gap:6px;padding:6px 8px 6px 9px;font-size:13.2px;line-height:20px;font-weight:500;color:var(--mn)}
+.mm-lk svg{flex:none;width:14px;height:14px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mm-lk span{min-width:0;word-break:break-word}
+.mm-cs{padding:4px 8px}
+.mm-lk+.mm-cs{border-top:.5px solid var(--mls)}
+.mm-cm{padding:4px 0;font-size:13.2px;line-height:20px;color:var(--mc);word-break:break-word}
+.mm-cm b{font-weight:500;color:var(--mn)}
+.mm-pub{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--mb);color:var(--mx);overflow-y:auto}
+.mm-ph{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sat) + 2px) 16px 0}
+#v-chat .mm-ph button{height:32px;font-size:17px;color:var(--mx)}
+#v-chat .mm-ph .ok{padding:0 17px;border-radius:5px;font-size:16px;background:#57be6a;color:#fff;opacity:.5}
+#v-chat .mm-ph .ok.on{opacity:1}
+.mm-pub textarea{flex:none;height:72px;margin:26px 32px 0;padding:0;border:0;outline:0;resize:none;background:transparent;color:var(--mx);font-family:inherit;font-size:17px;line-height:1.5}
+.mm-pub textarea::placeholder{color:var(--ms)}
+.mm-pg{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 32px}
+#v-chat .mm-ai{flex:none;align-self:flex-end;display:flex;align-items:center;gap:9px;height:52px;margin:92px 32px 0 0;font-size:17px;color:var(--mn)}
+.mm-ai b{display:flex;gap:4px}.mm-ai i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.mm-rows{flex:none;margin:0 32px 40px;border-bottom:.5px solid var(--mln)}
+#v-chat .mm-r{display:flex;align-items:center;width:100%;height:53px;border-top:.5px solid var(--mln);font-size:17px;color:var(--mx);text-align:left}
+.mm-r .i{flex:none;width:23px;height:23px;margin-right:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.mm-r span{flex:1}.mm-r em{font-style:normal;margin-right:12px}
+.mm-r .c{flex:none;width:18px;height:18px;fill:none;stroke:#c7c7cc;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mm-pi,.mm-pa{position:relative;aspect-ratio:1;border-radius:3px;overflow:hidden;background:var(--mbox)}
+.mm-pi img{width:100%;height:100%;object-fit:cover;display:block}
+#v-chat .mm-pi button{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:20px;text-align:center}
+#v-chat .mm-pa{display:flex;align-items:center;justify-content:center;color:var(--ms);background:var(--mbox)}
+.mm-pa svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+#mm-vw{position:fixed;inset:0;z-index:10300;background:#000;display:flex;align-items:center;justify-content:center}
+#mm-vw img{max-width:100%;max-height:100%;object-fit:contain}
+#mm-vw i{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;color:#fff;font-style:normal;font-size:14px}
 .ca-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:50vh;color:var(--cg);font-size:13px}
 .ca-soon b{font-size:24px;font-weight:300;color:var(--ink);letter-spacing:-.5px}
 /* 收藏页 */
@@ -487,6 +563,24 @@ html:root.dark{--bg:#000;--card:#000;--page:#000;--line:#2c2c2e;--border:#38383b
 .ca-nt .ca-av{width:40px;height:40px;font-size:16px}
 .ca-nt div{flex:1;min-width:0;font-size:15px}
 .ca-nt small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+
+#ca-pk{position:fixed;inset:0;z-index:10100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;animation:iosf .2s ease;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+#ca-pk .ca-pks{width:100%;background:#fff;color:#111;border-radius:28px 28px 0 0;padding:0 0 calc(env(safe-area-inset-bottom) + 28px);animation:iosu .28s cubic-bezier(.2,.9,.25,1)}
+:root.dark #ca-pk .ca-pks{background:#2a2a2c;color:#f2f2f2}
+#ca-pk .ca-pkt{font-size:20px;font-weight:500;padding:26px 24px 20px;margin:0;border-bottom:1px solid rgba(128,128,128,.18);margin:0 24px;padding-left:0}
+#ca-pk .ca-pkw{position:relative;display:flex;height:260px;margin:14px 9px 0}
+#ca-pk .ca-pkb{position:absolute;left:0;right:0;top:104px;height:52px;border-radius:16px;background:#f3f3f4}
+:root.dark #ca-pk .ca-pkb{background:#3a3a3d}
+#ca-pk .ca-wh{position:relative;flex:1;height:260px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;text-align:center}
+#ca-pk .ca-wh::-webkit-scrollbar{display:none}
+#ca-pk .sp{display:block;height:104px}
+#ca-pk .it{height:52px;line-height:52px;font-size:22px;scroll-snap-align:center;color:inherit;transition:opacity .1s}
+#ca-pk .ca-pkf{display:flex;justify-content:center;gap:16px;margin-top:34px}
+#ca-pk .ca-pkf button{width:120px;height:48px;border-radius:14px;border:0;font:inherit;font-size:20px;background:#f2f2f3;color:#111;cursor:pointer}
+:root.dark #ca-pk .ca-pkf button.c{background:#3d3d40;color:#f2f2f2}
+#ca-pk .ca-pkf button.ok{background:#07c160;color:#fff}
+#ca-pk .ca-pkw{justify-content:center;gap:34px}
+#ca-pk .ca-wh{flex:none;width:96px}
 </style>
 </head>
 <body>
@@ -534,7 +628,7 @@ const DEF={
  memory:{mode:'traditional',count:30},
  sys:{alive:false,notify:false},
  ball:{on:true,img:''},
-  chatUI:{shape:'circle',preview:true,time:true,line:true,css:''}, notices:[], favs:[]
+  chatUI:{shape:'circle',preview:true,time:true,line:true,css:''}, notices:[], favs:[], moments:[]
 };
 let S=structuredClone(DEF), idb=null;
 function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('mio-phone',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -602,7 +696,7 @@ function home(){
 
 /* ===== 聊天 ===== */
 /* ===== 聊天 APP：列表页 ===== */
-const CA={tab:'list',sub:'all',manage:false,fold:{},fq:'',fsearch:false,year:null};
+const CA={tab:'list',sub:'all',manage:false,fold:{},fq:'',fsearch:false,year:null,month:null};
 const CAI={
   bell:'<svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5.500 2 7.500 2 7.500H4S6 14.500 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 12h11M14 17h6"/></svg>',
@@ -658,7 +752,7 @@ const caP2=n=>String(n).padStart(2,'0');
 function caFavName(f){if(f.role==='user')return caUser().name||f.name||'我';const c=S.contacts.find(x=>x.id===f.cid);return c?c.name:(f.name||'')}
 function caFavs(){
   const q=(CA.fq||'').trim().toLowerCase();
-  return (S.favs||[]).filter(f=>f.uid===S.activeUserProfile&&(!CA.year||new Date(f.t).getFullYear()===CA.year)&&(!q||(f.text||'').toLowerCase().includes(q)||caFavName(f).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t);
+  return (S.favs||[]).filter(f=>f.uid===S.activeUserProfile&&(!CA.year||new Date(f.t).getFullYear()===CA.year)&&(!CA.month||new Date(f.t).getMonth()+1===CA.month)&&(!q||(f.text||'').toLowerCase().includes(q)||caFavName(f).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t);
 }
 function caFavBody(){
   const l=caFavs();
@@ -679,7 +773,9 @@ function caHtml(){
   let h='';
   if(CA.tab==='fav'){
     const yrs=[...new Set((S.favs||[]).filter(f=>f.uid===S.activeUserProfile).map(f=>new Date(f.t).getFullYear()))].sort((a,b)=>b-a);
-    h+=`<div class="ca-fh"><div class="ca-fh1"><button class="ca-ic" data-a="tolist" type="button" aria-label="返回">${CAI.back}</button><b>收藏</b><div class="ca-tr"><button class="ca-ic" data-a="fsearch" type="button" aria-label="搜索">${CAI.search}</button><button class="ca-ic" data-a="fmore" type="button" aria-label="更多">${CAI.more}</button></div></div>${CA.fsearch?`<div class="ca-fs"><input id="ca-fq" type="search" placeholder="搜索收藏" value="${esc(CA.fq)}" autocomplete="off"></div>`:''}<button class="ca-fyb" data-a="fyear" type="button">${CA.year||'全部'}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="ca-main">${caFavBody()}</div>`;
+    h+=`<div class="ca-fh"><div class="ca-fh1"><button class="ca-ic" data-a="tolist" type="button" aria-label="返回">${CAI.back}</button><b>My Favourites</b><div class="ca-tr"><button class="ca-ic" data-a="fsearch" type="button" aria-label="搜索">${CAI.search}</button><button class="ca-ic" data-a="fmore" type="button" aria-label="更多">${CAI.more}</button></div></div>${CA.fsearch?`<div class="ca-fs"><input id="ca-fq" type="search" placeholder="搜索收藏" value="${esc(CA.fq)}" autocomplete="off"></div>`:''}<button class="ca-fyb" data-a="fyear" type="button">${CA.year?CA.year+(CA.month?'.'+caP2(CA.month):''):'全部'}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="ca-main">${caFavBody()}</div>`;
+  }else if(CA.tab==='moment'){
+    h+=caMomentHtml();
   }else{
     h+=`<div class="ca-top"><button class="ca-title" data-a="home" type="button">Time is Nothing</button><div class="ca-tr"><button class="ca-ic${dot?' dot':''}" data-a="bell" type="button" aria-label="动态提醒">${CAI.bell}</button>${list?(CA.manage?'<button class="ca-done" data-a="manage" type="button">完成</button>':`<button class="ca-ic" data-a="menu" type="button" aria-label="列表设置">${CAI.menu}</button>`):''}</div></div><div class="ca-main">`;
     if(list){
@@ -698,10 +794,11 @@ function caHtml(){
 }
 function caPaint(){
   const el=$('#v-chat');if(!el)return;
-  const U=S.chatUI,m=el.querySelector('.ca-main'),y=m?m.scrollTop:0;
-  el.className='screen white'+(CA.tab==='fav'?' on-fav':'')+(U.shape==='round'?' sh-round':U.shape==='square'?' sh-square':'')+(U.preview===false?' no-pv':'')+(U.time===false?' no-tm':'')+(U.line===false?' no-ln':'');
+  const U=S.chatUI,m=el.querySelector('.ca-main'),sw=CA._lt!==CA.tab&&(CA.tab==='moment'||CA._lt==='moment'),y=m&&!sw?m.scrollTop:0;CA._lt=CA.tab;
+  el.className='screen white'+(CA.tab==='fav'?' on-fav':'')+(CA.tab==='moment'?' on-mm':'')+(U.shape==='round'?' sh-round':U.shape==='square'?' sh-square':'')+(U.preview===false?' no-pv':'')+(U.time===false?' no-tm':'')+(U.line===false?' no-ln':'');
   el.innerHTML=caHtml();
   const m2=el.querySelector('.ca-main');if(m2)m2.scrollTop=y;
+  if(CA.tab==='moment')mmSync(el);
 }
 function caApplyCss(){
   let s=document.getElementById('ca-css');const t=(S.chatUI&&S.chatUI.css)||'';
@@ -775,6 +872,114 @@ function caStyle(){
   m.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{U[i.dataset.k]=i.checked;save();caPaint()});
   let tm;m.querySelector('textarea').oninput=e=>{U.css=e.target.value;caApplyCss();clearTimeout(tm);tm=setTimeout(save,400)};
 }
+/* ===== 朋友圈（微信样式） ===== */
+Object.assign(CAI,{
+  cam:'<svg class="o" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.2"/></svg><svg class="f" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM12 9.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.4 4.4 0 0 1 8.3 5.500c1.400 0 2.800.7 3.700 2 .9-1.300 2.300-2 3.700-2A4.400 4.400 0 0 1 20 9.900c0 5.800-8 10.600-8 10.600z"/></svg>',
+  cmt:'<svg viewBox="0 0 24 24"><path d="M4.500 5h15v11h-9l-4 3.500V16h-2z"/></svg>'
+});
+const mmWho=w=>w==='me'?caUser():S.contacts.find(c=>c.id===w);
+function mmList(){
+  const vis=new Set(caVis().filter(c=>!c.blocked).map(c=>c.id));
+  return (S.moments||[]).filter(p=>p.uid===S.activeUserProfile&&(p.who==='me'||vis.has(p.who))).sort((a,b)=>b.t-a.t);
+}
+function mmAgo(t){
+  const m=Math.floor(Math.max(0,Date.now()-t)/6e4),h=Math.floor(m/60),d=new Date(t),n=new Date();
+  if(m<1)return'Just now';
+  if(m<60)return m+(m===1?' min':' mins')+' ago';
+  if(h<24)return h+(h===1?' hr':' hrs')+' ago';
+  const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),df=Math.round((day(n)-day(d))/864e5);
+  if(df===1)return'Yesterday';
+  if(df<7)return df+' days ago';
+  return(d.getFullYear()===n.getFullYear()?'':d.getFullYear()+'/')+(d.getMonth()+1)+'/'+d.getDate();
+}
+const mmAv=o=>`<span class="mm-av">${o.avatar?`<img src="${esc(o.avatar)}" alt="">`:esc((o.name||'?').slice(0,1))}</span>`;
+function mmPostHtml(p){
+  const w=mmWho(p.who);if(!w)return'';
+  const mine=p.who==='me',liked=(p.likes||[]).includes('me');
+  const lk=(p.likes||[]).map(mmWho).filter(Boolean),cs=(p.cmts||[]).filter(c=>mmWho(c.who));
+  const n=(p.imgs||[]).length;
+  const imgs=n?`<div class="mm-im n${n===1?1:n===2?2:n===4?4:3}">${p.imgs.map((s,i)=>`<img src="${esc(s)}" data-i="${i}" alt="">`).join('')}</div>`:'';
+  const nm=x=>esc(x.name||'未命名');
+  const box=(lk.length||cs.length)?`<div class="mm-box">${lk.length?`<div class="mm-lk">${CAI.heart}<span>${lk.map(nm).join(', ')}</span></div>`:''}${cs.length?`<div class="mm-cs">${cs.map(c=>{const to=c.to&&mmWho(c.to);return`<div class="mm-cm" data-cid="${esc(c.id)}"><b>${nm(mmWho(c.who))}</b>${to?` 回复 <b>${nm(to)}</b>`:''}: ${esc(c.text)}</div>`}).join('')}</div>`:''}</div>`:'';
+  return `<div class="mm-p" data-pid="${esc(p.id)}">${mmAv(w)}<div class="mm-c"><div class="mm-n">${nm(w)}</div>${p.text?`<div class="mm-t">${esc(p.text)}</div>`:''}${imgs}<div class="mm-f"><span class="mm-ago">${mmAgo(p.t)}</span>${mine?'<button class="mm-del" data-a="mdel" type="button">删除</button>':''}<div class="mm-pop"><button data-a="mlike" type="button">${CAI.heart}${liked?'取消':'赞'}</button><i></i><button data-a="mcmt" type="button">${CAI.cmt}评论</button></div><button class="mm-dots" data-a="mdots" type="button" aria-label="更多"><i></i><i></i></button></div>${box}</div></div>`;
+}
+function caMomentHtml(){
+  const u=caUser(),l=mmList();
+  return `<div class="mm-bar"><button class="mm-bk" data-a="tolist" type="button" aria-label="返回">${CAI.back}</button><b>Moments</b><button class="mm-cam" data-a="mpost" type="button" aria-label="发动态">${CAI.cam}</button></div><div class="ca-main mm-main"><div class="mm-cover" data-a="mcover"${u.cover?` style="background-image:url('${esc(u.cover)}')"`:''}><span class="mm-un">${esc(u.name||'未命名')}</span><span class="mm-ua">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc((u.name||'?').slice(0,1))}</span></div><div class="mm-gap">${u.sign?`<div class="mm-sg">${esc(u.sign)}</div>`:''}</div>${l.length?l.map(mmPostHtml).join(''):'<div class="ca-empty">还没有动态<br>点右上角的相机发一条吧</div>'}</div>`;
+}
+function mmSync(el){
+  el=el||$('#v-chat');if(!el)return;
+  const m=el.querySelector('.mm-main'),c=el.querySelector('.mm-cover'),b=el.querySelector('.mm-bar');if(!m||!c||!b)return;
+  el.classList.toggle('mm-solid',m.scrollTop>c.offsetHeight-b.offsetHeight-8);
+}
+function mmShrink(f,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(u);no()};img.src=u})}
+function mmPick(max,cb,size=1000){
+  const i=document.createElement('input');i.type='file';i.accept='image/*';if(max>1)i.multiple=true;
+  i.onchange=async()=>{const out=[];for(const f of [...i.files].slice(0,max)){try{out.push(await mmShrink(f,size,.82))}catch(_){toast('有张图片读取失败')}}if(out.length)cb(out)};
+  i.click();
+}
+function mmLike(p){
+  p.likes=p.likes||[];const i=p.likes.indexOf('me');
+  if(i>=0)p.likes.splice(i,1);else p.likes.push('me');
+  save();caPaint();
+}
+function mmCmt(p,to){
+  const w=to&&mmWho(to);
+  MIO.sgPrompt(w?'回复 '+(w.name||'未命名'):'评论','','说点什么…').then(v=>{
+    v=(v||'').trim();if(!v)return;
+    (p.cmts=p.cmts||[]).push({id:uid(),who:'me',to:to||'',text:v,t:Date.now()});save();caPaint();
+  });
+}
+function mmCmtTap(p,cid){
+  const c=(p.cmts||[]).find(x=>x.id===cid);if(!c)return;
+  if(c.who==='me')MIO.iosSheet({items:[{label:'删除评论',red:1,run:()=>{p.cmts=p.cmts.filter(x=>x!==c);save();caPaint()}}]});
+  else mmCmt(p,c.who);
+}
+function mmDel(p){if(!confirm('删除这条动态？'))return;S.moments=(S.moments||[]).filter(x=>x!==p);save();caPaint()}
+function mmSheet(p){
+  MIO.iosSheet({items:[...(p.text?[{label:'复制文字',run:()=>navigator.clipboard?.writeText(p.text)}]:[]),{label:'删除这条动态',red:1,run:()=>mmDel(p)}]});
+}
+function mmView(list,i){
+  document.getElementById('mm-vw')?.remove();
+  const o=document.createElement('div');o.id='mm-vw';let k=i;
+  const draw=()=>{o.innerHTML=`<img src="${esc(list[k])}" alt="">${list.length>1?`<i>${k+1} / ${list.length}</i>`:''}`};
+  draw();
+  o.onclick=e=>{
+    const x=e.clientX/innerWidth;
+    if(list.length>1&&x>.66){k=(k+1)%list.length;draw()}
+    else if(list.length>1&&x<.34){k=(k-1+list.length)%list.length;draw()}
+    else o.remove();
+  };
+  document.body.appendChild(o);
+}
+function mmCompose(){
+  const el=$('#v-chat');if(!el)return;
+  el.querySelector('.mm-pub')?.remove();
+  const imgs=[],o=document.createElement('div');o.className='mm-pub';
+  o.innerHTML='<div class="mm-ph"><button type="button" data-k="x">Cancel</button><button type="button" class="ok" data-k="ok">Post</button></div><textarea placeholder="Say something..." maxlength="2000"></textarea><div class="mm-pg"></div><button type="button" class="mm-ai" data-k="soon"><b><i></i><i></i></b>Write with AI</button><div class="mm-rows"><button type="button" class="mm-r" data-k="soon"><svg class="i" viewBox="0 0 24 24"><path d="M12 21.500s-6.500-5.600-6.500-11a6.500 6.500 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10.500" r="2.400"/></svg><span>Location</span><svg class="c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mm-r" data-k="soon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.700"/><path d="M15.700 8.600v4.200c0 1.700 1.200 2.600 2.400 2.600 1.500 0 2.600-1.700 2.600-3.400a8.700 8.700 0 1 0-3.500 7"/></svg><span>Mention</span><svg class="c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mm-r" data-k="soon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7.800" r="3.800"/><path d="M4 20.500c.4-4.200 3.700-6.200 8-6.200s7.600 2 8 6.200z"/></svg><span>Visible To</span><em>All</em><svg class="c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+  el.appendChild(o);
+  const g=o.querySelector('.mm-pg'),ta=o.querySelector('textarea'),ok=o.querySelector('.ok');
+  const draw=()=>{
+    g.innerHTML=imgs.map((s,i)=>`<div class="mm-pi"><img src="${esc(s)}" alt=""><button type="button" data-d="${i}" aria-label="移除">×</button></div>`).join('')+(imgs.length<9?'<button type="button" class="mm-pa" data-k="add" aria-label="添加图片"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>':'');
+    ok.classList.toggle('on',!!(ta.value.trim()||imgs.length));
+  };
+  ta.oninput=draw;
+  o.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d!==undefined){imgs.splice(+b.dataset.d,1);return draw()}
+    const k=b.dataset.k;
+    if(k==='x'){if((ta.value.trim()||imgs.length)&&!confirm('放弃这条动态？'))return;o.remove()}
+    else if(k==='soon')toast('这个功能还没接上');
+    else if(k==='add')mmPick(9-imgs.length,l=>{imgs.push(...l);draw()});
+    else if(k==='ok'){
+      const text=ta.value.trim();if(!text&&!imgs.length)return toast('写点什么，或者选张图');
+      (S.moments=S.moments||[]).unshift({id:uid(),uid:S.activeUserProfile,who:'me',text,imgs:imgs.slice(),t:Date.now(),likes:[],cmts:[]});
+      save();o.remove();caPaint();
+    }
+  };
+  draw();setTimeout(()=>ta.focus(),60);
+}
 function caBind(el){
   let tm,sx,sy,row0;
   el.addEventListener('pointerdown',e=>{
@@ -786,10 +991,23 @@ function caBind(el){
   el.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)stop()});
   el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
   el.addEventListener('input',e=>{if(e.target.id!=='ca-fq')return;CA.fq=e.target.value;const m=el.querySelector('.ca-main');if(m)m.innerHTML=caFavBody()});
-  el.addEventListener('contextmenu',e=>{if(e.target.closest('.ca-row'))e.preventDefault()});
+  el.addEventListener('contextmenu',e=>{if(e.target.closest('.ca-row,.mm-t,.mm-n'))e.preventDefault()});
+  el.addEventListener('scroll',()=>{if(CA.tab==='moment')mmSync(el)},true);
+  let mt,mx,my;
+  el.addEventListener('pointerdown',e=>{
+    const q=e.target.closest('.mm-t,.mm-n');if(!q)return;
+    mx=e.clientX;my=e.clientY;clearTimeout(mt);
+    mt=setTimeout(()=>{const pp=q.closest('.mm-p'),p=pp&&(S.moments||[]).find(x=>x.id===pp.dataset.pid);if(!p)return;q._lp=1;navigator.vibrate?.(10);mmSheet(p)},520);
+  });
+  const mstop=()=>clearTimeout(mt);
+  el.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>8)mstop()});
+  el.addEventListener('pointerup',mstop);el.addEventListener('pointercancel',mstop);
   el.addEventListener('click',e=>{
     const t=e.target,r=t.closest('.ca-row');
     if(r&&r._lp){r._lp=0;return}
+    const lq=t.closest('.mm-t,.mm-n');if(lq&&lq._lp){lq._lp=0;return}
+    const mf=t.closest('.mm-f');
+    el.querySelectorAll('.mm-f.open').forEach(f=>{if(f!==mf||!t.closest('.mm-dots'))f.classList.remove('open')});
     const fe=t.closest('[data-fid]');
     if(fe){const f=(S.favs||[]).find(x=>x.id===fe.dataset.fid);if(f)caFavSheet(f);return}
     const sub=t.closest('[data-sub]');if(sub){CA.sub=sub.dataset.sub;return caPaint()}
@@ -802,15 +1020,47 @@ function caBind(el){
     if(a==='manage'){CA.manage=false;return caPaint()}
     if(a==='tolist'){CA.tab='list';return caPaint()}
     if(a==='fsearch'){CA.fsearch=!CA.fsearch;if(!CA.fsearch)CA.fq='';caPaint();const i=$('#ca-fq');if(i)i.focus();return}
-    if(a==='fyear'){const ys=[...new Set((S.favs||[]).filter(f=>f.uid===S.activeUserProfile).map(f=>new Date(f.t).getFullYear()))].sort((x,y)=>y-x);return MIO.iosSheet({title:'按年份查看',items:[{label:'全部',run:()=>{CA.year=null;caPaint()}},...ys.map(y=>({label:String(y),run:()=>{CA.year=y;caPaint()}}))]})}
+    if(a==='fyear')return caDatePick();
     if(a==='fmore')return MIO.iosSheet({items:[{label:'清空收藏',red:1,run:()=>{if(!confirm('清空当前用户的全部收藏？'))return;S.favs=(S.favs||[]).filter(f=>f.uid!==S.activeUserProfile);save();caPaint()}}]});
     if(a==='me')return caPickUser();
+    if(a==='mpost')return mmCompose();
+    if(a==='mcover')return mmPick(1,l=>{caUser().cover=l[0];save();caPaint()},1400);
+    if(a==='mdots'){mf&&mf.classList.toggle('open');return}
+    const mp=t.closest('.mm-p'),mo=mp&&(S.moments||[]).find(x=>x.id===mp.dataset.pid);
+    if(mo){
+      if(a==='mlike')return mmLike(mo);
+      if(a==='mcmt')return mmCmt(mo,'');
+      if(a==='mdel')return mmDel(mo);
+      const ci=t.closest('.mm-cm');if(ci)return mmCmtTap(mo,ci.dataset.cid);
+      const gi=t.closest('.mm-im img');if(gi)return mmView(mo.imgs,+gi.dataset.i);
+    }
     if(c&&a==='pin')return caPin(c);
     if(c&&a==='del')return caBlock(c,'del');
     if(c&&a==='restore')return caRestore(c);
     if(c&&a==='kill')return caKill(c);
     if(c&&!CA.manage&&!c.blocked)go(chat,c.id);
   });
+}
+function caDatePick(){
+  document.getElementById('ca-pk')?.remove();
+  const mine=(S.favs||[]).filter(f=>f.uid===S.activeUserProfile).map(f=>new Date(f.t));
+  const years=[...new Set(mine.map(d=>d.getFullYear()))].sort((a,b)=>b-a);
+  let sy=CA.year,sm=CA.month;
+  const H=52,monthsOf=y=>y?[...new Set(mine.filter(d=>d.getFullYear()===y).map(d=>d.getMonth()+1))].sort((a,b)=>b-a):[];
+  const m=document.createElement('div');m.id='ca-pk';
+  m.innerHTML='<div class="ca-pks"><div class="ca-pkt">Filter by date</div><div class="ca-pkw"><div class="ca-pkb"></div><div class="ca-wh" data-c="y"></div><div class="ca-wh" data-c="m"></div></div><div class="ca-pkf"><button type="button" class="c">Cancel</button><button type="button" class="ok">OK</button></div></div>';
+  document.body.appendChild(m);
+  const cy=m.querySelector('[data-c=y]'),cm=m.querySelector('[data-c=m]');
+  const fill=(col,vals,sel,fmt)=>{col.innerHTML='<i class="sp"></i>'+vals.map(v=>`<div class="it" data-v="${v??''}">${v==null?'全部':fmt(v)}</div>`).join('')+'<i class="sp"></i>';const i=Math.max(0,vals.indexOf(sel));col.scrollTop=i*H;fade(col)};
+  const fade=col=>{const c=Math.round(col.scrollTop/H);col.querySelectorAll('.it').forEach((e,i)=>{const d=Math.abs(i-c);e.style.opacity=d===0?1:d===1?.45:d===2?.2:.08;e.style.fontWeight=d===0?500:400})};
+  const val=col=>{const e=col.querySelectorAll('.it')[Math.round(col.scrollTop/H)];return e&&e.dataset.v!==''?+e.dataset.v:null};
+  const fillM=()=>{const ms=monthsOf(sy);cm.style.visibility=sy?'visible':'hidden';fill(cm,[null,...ms],sy?sm:null,caP2)};
+  fill(cy,[null,...years],sy,String);fillM();
+  let t1;cy.addEventListener('scroll',()=>{fade(cy);clearTimeout(t1);t1=setTimeout(()=>{const v=val(cy);if(v!==sy){sy=v;sm=null;fillM()}},120)});
+  cm.addEventListener('scroll',()=>fade(cm));
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelector('.c').onclick=()=>m.remove();
+  m.querySelector('.ok').onclick=()=>{CA.year=val(cy);CA.month=CA.year?val(cm):null;m.remove();caPaint()};
 }
 function caFavSheet(f){
   const c=S.contacts.find(x=>x.id===f.cid);
